@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162332-AD9F-AJRGeneralizedChoiAbsolutelyPPT",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every absolutely PPT state $\\rho$ on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ satisfy the following inequality for every positive, non-completely-positive generalized Choi map $\\Phi_{b,c}$ of §5.3, including the maps in the light gray region of Figure 3?\n\n$$ (\\mathrm{id}_3\\otimes\\Phi_{b,c})(\\rho)\\succeq 0 $$",
+          "title": "Can generalized Choi maps detect entanglement in absolutely PPT two-qutrit states?",
+          "value": "The statement determines whether the entire positive generalized Choi family, including its exposed indecomposable maps, can detect entanglement in an absolutely PPT pair of qutrits."
+        },
+        "zh": {
+          "statement": "对 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上每个绝对 PPT 态 $\\rho$，以及第 5.3 节中的每个正但非完全正的广义 Choi 映射 $\\Phi_{b,c}$（包括图 3 浅灰区中的映射），下式是否总成立？\n\n$$ (\\mathrm{id}_3\\otimes\\Phi_{b,c})(\\rho)\\succeq 0 $$",
+          "title": "广义 Choi 映射能否检出双三能级系统中绝对 PPT 态的纠缠",
+          "value": "该命题检验整个正广义 Choi 映射族能否检出绝对 PPT 双三能级态中的纠缠，范围涵盖该族中的暴露且不可分解的正映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Srinivasan Arunachalam",
+          "Nathaniel Johnston",
+          "Vincent Russo"
+        ],
+        "locator": "§7, Outlook, printed and PDF p. 21, paragraph beginning “Other open problems in this work include”. See §5.3, pp. 14–16, for the definition, parameter domain, Figure 3, Theorem 3 and the light gray region.",
+        "path": "README.md",
+        "prior_credit": "Arunachalam, Johnston and Russo prove non-detection on the dark region of Figure 3 in Theorem 3 and report numerical evidence for the light region. The cited TrureTuring declaration GeneralizedChoiNonDetection.result proves non-detection for the full positive, non-completely-positive parameter domain in local dimensions 3 × 3.",
+        "revision": "e6ff4a042fd83878790aa8e7214f036d93532727",
+        "sha256": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482"
+      },
+      "state": "preparing",
+      "target_digest": "456aa12dfa0fe261d42060062fcf7257fb808175b375770f2f32df4110ca1514"
+    }
+  }
 }
