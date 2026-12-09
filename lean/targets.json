@@ -24,6 +24,30 @@
           "value": "该命题检验整个正广义 Choi 映射族能否检出绝对 PPT 双三能级态中的纠缠，范围涵盖该族中的暴露且不可分解的正映射。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter union has inclusive inequalities and excludes (0,0), which is completely positive. The output uses non-strict positive semidefiniteness.",
+        "correspondence": {
+          "conclusion": "Applying the identity on the first qutrit and the generalized Choi map on the second gives a positive semidefinite matrix.",
+          "correspondence": "The frozen README is the same mathematical statement as the target. The matrix, block action, global APPT predicate, parameter guards and output order each have an exact Target.lean anchor.",
+          "definitions": "Section 1, pp. 1–2, fixes the second-factor transpose after every global unitary. Section 5.3, p. 14, gives the normalized Choi matrix.",
+          "hypotheses": "The guards quantify over nonnegative real parameters in the union on p. 14 with the completely positive origin excluded. All trace-one positive semidefinite APPT states on two qutrits are covered.",
+          "reviewer": "site-review-Sajmcddug2JGtgtvUsH61Sfcszjyc4nHFaXcdMo134w",
+          "scope": "Theorem 3 is the paper’s analytic dark-region result. The §7 question and the fixed target cover the whole positive, non-completely-positive Choi family in local dimensions three and three.",
+          "source_statement": "Section 7, p. 21, asks for non-detection by all generalized Choi maps of Section 5.3, explicitly including the light gray region of Figure 3."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix operations, trace, unitaryGroup and PosSemidef. The citation wrapper also imports the fixed TrureTuring module for result.",
+        "domains": "The map acts on complex three-by-three matrices with two real parameters. The state has complex row and column indices in Fin 3 × Fin 3 and trace one.",
+        "evidence": {
+          "audit_sha256": "c5063b95db58a58231da0fe1964ed59d59ed27a8e05b50f4cd0a4b0d0d64aaae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f210b759dba814c1d7a16767450fb7ccac4508e1f7d1119a0a477f5a06926063"
+        },
+        "nonvacuity": "The admissible map at (1,0) and the absolutely PPT maximally mixed state on two qutrits furnish a concrete choice satisfying every premise.",
+        "preparer": "site-publication-e6ff4a042fd83878790aa8e7214f036d93532727",
+        "reviewer": "site-review-Sajmcddug2JGtgtvUsH61Sfcszjyc4nHFaXcdMo134w",
+        "source_sha256": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482",
+        "target_digest": "456aa12dfa0fe261d42060062fcf7257fb808175b375770f2f32df4110ca1514"
+      },
       "source": {
         "authors": [
           "Srinivasan Arunachalam",
@@ -36,7 +60,7 @@
         "revision": "e6ff4a042fd83878790aa8e7214f036d93532727",
         "sha256": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "456aa12dfa0fe261d42060062fcf7257fb808175b375770f2f32df4110ca1514"
     }
   }
