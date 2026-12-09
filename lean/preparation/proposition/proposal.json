@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The real parameters satisfy the following conditions, which specify the positive, non-completely-positive maps in §5.3.\n\n$$ b\\ge 0,\\quad c\\ge 0,\\quad (b,c)\\ne(0,0),\\quad \\bigl((b+c\\le 1)\\ \\lor\\ ((b+c-1)^2\\le bc)\\bigr) $$",
+      "id": "map_parameters",
+      "lean_fragment": "∀ b c : ℝ, 0 ≤ b → 0 ≤ c → (b, c) ≠ (0, 0) →\n    (b + c ≤ 1 ∨ (b + c - 1)^2 ≤ b*c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a=2-b-c$. For $X=(x_{ij})\\in M_3$, the map is given by the following matrix.\n\n$$\n\\Phi_{b,c}(X)=\\frac{1}{2}\n\\begin{pmatrix}\nax_{11}+bx_{22}+cx_{33}&-x_{12}&-x_{13}\\\\\n-x_{21}&cx_{11}+ax_{22}+bx_{33}&-x_{23}\\\\\n-x_{31}&-x_{32}&bx_{11}+cx_{22}+ax_{33}\n\\end{pmatrix}\n$$",
+      "id": "normalized_choi_map",
+      "lean_fragment": "  let a := 2 - b - c\n  (1/2 : ℝ) • !![(a : ℂ)*X 0 0 + (b : ℂ)*X 1 1 + (c : ℂ)*X 2 2, -X 0 1, -X 0 2;\n    -X 1 0, (c : ℂ)*X 0 0 + (a : ℂ)*X 1 1 + (b : ℂ)*X 2 2, -X 1 2;\n    -X 2 0, -X 2 1, (b : ℂ)*X 0 0 + (c : ℂ)*X 1 1 + (a : ℂ)*X 2 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state $\\rho\\in M_3\\otimes M_3$ is positive semidefinite with $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "density_matrix",
+      "lean_fragment": "∀ ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ,\n      ρ.PosSemidef → ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_d=M_d(\\mathbb{C})$ and $T$ for ordinary transposition in the standard basis. A state $\\rho\\in M_3\\otimes M_3$ is positive semidefinite with $\\operatorname{Tr}(\\rho)=1$. It is absolutely PPT if $(\\mathrm{id}_3\\otimes T)(U\\rho U^\\dagger)\\succeq 0$ for every global unitary $U$ on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$. The symbol $\\succeq 0$ denotes positive semidefiniteness.",
+      "id": "absolute_ppt",
+      "lean_fragment": "  fun p q => ρ (p.1, q.2) (q.1, p.2)\n\n/-- The second-factor partial transpose is positive after every global unitary. -/\ndef AJRChoi.appt (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n    (AJRChoi.partialTranspose (U.val * ρ * U.valᴴ)).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tensor extension $\\mathrm{id}_3\\otimes\\Phi_{b,c}$ applies $\\Phi_{b,c}$ to each $3\\times 3$ block indexed by the first tensor factor.",
+      "id": "second_factor",
+      "lean_fragment": "  fun p q => Φ (fun k l => ρ (p.1, k) (q.1, l)) p.2 q.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every absolutely PPT state $\\rho$ on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ satisfy the following inequality for every positive, non-completely-positive generalized Choi map $\\Phi_{b,c}$ of §5.3, including the maps in the light gray region of Figure 3?\n\n$$ (\\mathrm{id}_3\\otimes\\Phi_{b,c})(\\rho)\\succeq 0 $$",
+      "id": "universal_non_detection",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ b c : ℝ, 0 ≤ b → 0 ≤ c → (b, c) ≠ (0, 0) →\n    (b + c ≤ 1 ∨ (b + c - 1)^2 ≤ b*c) →\n    ∀ ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 → AJRChoi.appt ρ →\n        (AJRChoi.idTensor (AJRChoi.map b c) ρ).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6ff4a042fd83878790aa8e7214f036d93532727",
+  "reading": {
+    "en": {
+      "contribution": "The portal target fixes the full parameter domain, the normalized matrix, the second-factor action and the global unitary test. TrureTuring GeneralizedChoiNonDetection.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 gives the corresponding proof.",
+      "credit": "Srinivasan Arunachalam, Nathaniel Johnston and Vincent Russo pose the full question in arXiv:1405.5853v3, Section 7, p. 21. Their Theorem 3 covers the dark region of Figure 3 and p. 16 reports light-region numerical evidence.",
+      "motivation": "The paper’s absolute separability problem motivates testing positive maps that can detect some PPT entanglement. This question asks whether the full generalized Choi family can detect any absolutely PPT two-qutrit state.",
+      "statement": "Does every absolutely PPT state $\\rho$ on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ satisfy the following inequality for every positive, non-completely-positive generalized Choi map $\\Phi_{b,c}$ of §5.3, including the maps in the light gray region of Figure 3?\n\n$$ (\\mathrm{id}_3\\otimes\\Phi_{b,c})(\\rho)\\succeq 0 $$",
+      "title": "Can generalized Choi maps detect entanglement in absolutely PPT two-qutrit states?"
+    },
+    "zh": {
+      "contribution": "题仓固定完整参数域、归一化矩阵、第二因子作用和对所有全局酉矩阵的绝对 PPT 条件。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 GeneralizedChoiNonDetection.result 给出整族证明。",
+      "credit": "Srinivasan Arunachalam、Nathaniel Johnston 与 Vincent Russo 在 arXiv:1405.5853v3 第 7 节第 21 页提出整族问题。定理 3 证明深灰区的非检出性，第 16 页提供浅灰区的数值证据。",
+      "motivation": "论文研究绝对 PPT 与绝对可分的关系。本题考察整个广义 Choi 正映射族能否检出任何绝对 PPT 双三能级态的纠缠，范围包括图 3 浅灰区及该族中的不可分解映射。",
+      "statement": "对 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上每个绝对 PPT 态 $\\rho$，以及第 5.3 节中的每个正但非完全正的广义 Choi 映射 $\\Phi_{b,c}$（包括图 3 浅灰区中的映射），下式是否总成立？\n\n$$ (\\mathrm{id}_3\\otimes\\Phi_{b,c})(\\rho)\\succeq 0 $$",
+      "title": "广义 Choi 映射能否检出双三能级系统中绝对 PPT 态的纠缠"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162332-AD9F-AJRGeneralizedChoiAbsolutelyPPT",
+  "review_scope": {
+    "boundary_cases": "The parameter union has inclusive inequalities and excludes (0,0), which is completely positive. The output uses non-strict positive semidefiniteness.",
+    "correspondence": {
+      "conclusion": "Applying the identity on the first qutrit and the generalized Choi map on the second gives a positive semidefinite matrix.",
+      "correspondence": "The frozen README is the same mathematical statement as the target. The matrix, block action, global APPT predicate, parameter guards and output order each have an exact Target.lean anchor.",
+      "definitions": "Section 1, pp. 1–2, fixes the second-factor transpose after every global unitary. Section 5.3, p. 14, gives the normalized Choi matrix.",
+      "hypotheses": "The guards quantify over nonnegative real parameters in the union on p. 14 with the completely positive origin excluded. All trace-one positive semidefinite APPT states on two qutrits are covered.",
+      "reviewer": "site-review-Sajmcddug2JGtgtvUsH61Sfcszjyc4nHFaXcdMo134w",
+      "scope": "Theorem 3 is the paper’s analytic dark-region result. The §7 question and the fixed target cover the whole positive, non-completely-positive Choi family in local dimensions three and three.",
+      "source_statement": "Section 7, p. 21, asks for non-detection by all generalized Choi maps of Section 5.3, explicitly including the light gray region of Figure 3."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix operations, trace, unitaryGroup and PosSemidef. The citation wrapper also imports the fixed TrureTuring module for result.",
+    "domains": "The map acts on complex three-by-three matrices with two real parameters. The state has complex row and column indices in Fin 3 × Fin 3 and trace one.",
+    "nonvacuity": "The admissible map at (1,0) and the absolutely PPT maximally mixed state on two qutrits furnish a concrete choice satisfying every premise.",
+    "preparer": "site-publication-e6ff4a042fd83878790aa8e7214f036d93532727",
+    "reviewer": "site-review-Sajmcddug2JGtgtvUsH61Sfcszjyc4nHFaXcdMo134w",
+    "source_sha256": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482",
+    "target_digest": "456aa12dfa0fe261d42060062fcf7257fb808175b375770f2f32df4110ca1514"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Srinivasan Arunachalam",
+      "Nathaniel Johnston",
+      "Vincent Russo"
+    ],
+    "locator": "§7, Outlook, printed and PDF p. 21, paragraph beginning “Other open problems in this work include”. See §5.3, pp. 14–16, for the definition, parameter domain, Figure 3, Theorem 3 and the light gray region.",
+    "path": "README.md",
+    "prior_credit": "Arunachalam, Johnston and Russo prove non-detection on the dark region of Figure 3 in Theorem 3 and report numerical evidence for the light region. The cited TrureTuring declaration GeneralizedChoiNonDetection.result proves non-detection for the full positive, non-completely-positive parameter domain in local dimensions 3 × 3.",
+    "revision": "e6ff4a042fd83878790aa8e7214f036d93532727",
+    "sha256": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482"
+  },
+  "source_digest": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482",
+  "sources": {
+    "README.md": {
+      "sha256": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\n/- The map and block action are adapted from TrureTuring (Apache-2.0),\n   D5/S3/Quantum/Entanglement/AbsolutePPT/GeneralizedChoiNonDetection.lean\n   at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- The normalized generalized Choi map of arXiv:1405.5853v3, §5.3. -/\nnoncomputable def AJRChoi.map (b c : ℝ) (X : Matrix (Fin 3) (Fin 3) ℂ) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  let a := 2 - b - c\n  (1/2 : ℝ) • !![(a : ℂ)*X 0 0 + (b : ℂ)*X 1 1 + (c : ℂ)*X 2 2, -X 0 1, -X 0 2;\n    -X 1 0, (c : ℂ)*X 0 0 + (a : ℂ)*X 1 1 + (b : ℂ)*X 2 2, -X 1 2;\n    -X 2 0, -X 2 1, (b : ℂ)*X 0 0 + (c : ℂ)*X 1 1 + (a : ℂ)*X 2 2]\n\n/-- Apply a matrix map to the second tensor factor. -/\ndef AJRChoi.idTensor (Φ : Matrix (Fin 3) (Fin 3) ℂ → Matrix (Fin 3) (Fin 3) ℂ)\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  fun p q => Φ (fun k l => ρ (p.1, k) (q.1, l)) p.2 q.2\n\n/-- Transpose the second tensor factor in the standard product basis. -/\ndef AJRChoi.partialTranspose (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  fun p q => ρ (p.1, q.2) (q.1, p.2)\n\n/-- The second-factor partial transpose is positive after every global unitary. -/\ndef AJRChoi.appt (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n    (AJRChoi.partialTranspose (U.val * ρ * U.valᴴ)).PosSemidef\n\n/-- Generalized Choi maps do not detect entanglement in absolutely PPT qutrit pairs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ b c : ℝ, 0 ≤ b → 0 ≤ c → (b, c) ≠ (0, 0) →\n    (b + c ≤ 1 ∨ (b + c - 1)^2 ≤ b*c) →\n    ∀ ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 → AJRChoi.appt ρ →\n        (AJRChoi.idTensor (AJRChoi.map b c) ρ).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "456aa12dfa0fe261d42060062fcf7257fb808175b375770f2f32df4110ca1514"
+  },
+  "target_id": "proposition"
+}

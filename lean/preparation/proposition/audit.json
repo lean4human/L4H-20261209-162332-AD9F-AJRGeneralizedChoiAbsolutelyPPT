@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak inequalities include b + c = 1 and (b + c − 1)² = bc wherever the remaining guards hold. Appendix A, p. 26, identifies the excluded origin as completely positive.",
+      "clause": "map_parameters",
+      "conclusion": "Each admissible parameter pair is passed to the normalized Choi map in the same universal non-detection assertion.",
+      "definitions": "The union of the triangular and curved regions uses the same normalization a = 2 − b − c as the map in Section 5.3.",
+      "dependencies": "The parameter equivalence is stated in Section 5.3, p. 14. The target expresses it directly using real arithmetic and the ordered pair.",
+      "hypotheses": "Nonnegativity of each coordinate, exclusion of the origin and the weak disjunction reproduce the positive, non-completely-positive domain on p. 14.",
+      "nonvacuity": "The pair (1, 0) meets both inequalities and recovers the Choi map named on p. 14. The pair (1, 1) meets the curved condition.",
+      "quantifiers": "The first binders quantify over every ordered pair of real parameters satisfying the stated conditions.",
+      "scope_and_credit": "Section 5.3 defines the family and Figure 3. The proposition uses its full positive, non-completely-positive domain, including the light gray region asked about in the Outlook.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper uses one-based indices and Lean uses Fin 3 indices zero through two. Each diagonal and off-diagonal entry keeps its position under that shift.",
+      "clause": "normalized_choi_map",
+      "conclusion": "The matrix-valued definition supplies the normalized map used on the second tensor factor in the positive semidefiniteness conclusion.",
+      "definitions": "The real scalar one half multiplies all nine entries. The diagonal coefficient orders are (a,b,c), (c,a,b) and (b,c,a), and each off-diagonal entry is negated.",
+      "dependencies": "The definition uses matrices over complex numbers, real-to-complex coefficient coercions and real scalar multiplication from Mathlib.",
+      "hypotheses": "The map is defined for all real b and c. The positivity conditions are applied by the universal target when selecting maps to test.",
+      "nonvacuity": "At (b,c) = (1,0) the normalization gives a = 1 and yields the Choi map identified in Section 5.3.",
+      "quantifiers": "The definition accepts an arbitrary complex three-by-three input matrix for each real parameter pair.",
+      "scope_and_credit": "The displayed matrix is the definition on p. 14. The target credits the adaptation of the fixed TrureTuring definition choiGen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix is excluded by trace one. Positive semidefiniteness allows zero eigenvalues, subject also to the absolute PPT condition.",
+      "clause": "density_matrix",
+      "conclusion": "The result asserts positive semidefiniteness of the map output for each eligible state in this density-matrix domain.",
+      "definitions": "The matrix row and column pairs model the complex nine-dimensional product space, and PosSemidef and trace encode density-matrix normalization.",
+      "dependencies": "Section 1, pp. 1–2, describes quantum states and the absolute PPT test. Theorem 3 specializes the state space to M₃ tensor M₃ on p. 15.",
+      "hypotheses": "The explicit premises impose positive semidefiniteness, trace equal to one, and then absolute PPT for the same state.",
+      "nonvacuity": "The maximally mixed state I₉/9 is positive semidefinite, has trace one, and is unchanged by unitary conjugation and partial transpose.",
+      "quantifiers": "Every matrix indexed by two qutrits is considered whenever its positivity and trace-one assumptions hold.",
+      "scope_and_credit": "The two local dimensions come from the generalized Choi map and Theorem 3 of Arunachalam, Johnston and Russo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary recovers the ordinary PPT test, and the same predicate also covers joint unitaries that mix the two factors.",
+      "clause": "absolute_ppt",
+      "conclusion": "The universal predicate is the absolute PPT premise used by the Choi non-detection implication.",
+      "definitions": "The indices (p.1,q.2) and (q.1,p.2) transpose only the second factor, and U.valᴴ is the adjoint in the conjugation.",
+      "dependencies": "Section 1, p. 2, defines absolute PPT with id on the first factor and transposition on the second, after all unitary conjugations.",
+      "hypotheses": "The target separately requires a density matrix and its APPT predicate, which tests positive semidefiniteness after each global conjugation.",
+      "nonvacuity": "For the maximally mixed state I₉/9 every global unitary fixes the state, and its partial transpose is still I₉/9.",
+      "quantifiers": "The APPT predicate requires the test for every unitary on the nine-dimensional joint system for each state.",
+      "scope_and_credit": "The formal predicate instantiates the paper’s global absolute PPT definition at local dimensions three and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same operation is applied to both diagonal and off-diagonal blocks of the first tensor factor.",
+      "clause": "second_factor",
+      "conclusion": "The block action is the identity on the first qutrit tensored with the Choi map on the second qutrit.",
+      "definitions": "Keeping p.1 and q.1 fixed leaves a three-by-three block in k and l. The mapped block is read at p.2 and q.2.",
+      "dependencies": "The output on p. 15 is written (id₃ ⊗ Φ_{b,c})(ρ). The target comment credits the fixed TrureTuring block action.",
+      "hypotheses": "The conclusion supplies the linear generalized Choi map to the blockwise extension and uses the original density matrix as input.",
+      "nonvacuity": "On a simple tensor A ⊗ X each block is a scalar multiple of X, so linearity gives A ⊗ Φ(X).",
+      "quantifiers": "For each pair of output row and column indices, the first components select the block on which the map acts.",
+      "scope_and_credit": "The tensor order is the order used in Theorem 3 and in the paper’s positive-map separability criterion on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The light gray region is included alongside the admissible part of the dark region. The result allows zero eigenvalues of the output.",
+      "clause": "universal_non_detection",
+      "conclusion": "The target is the universal positive semidefinite output statement posed by the authors in the Outlook on p. 21.",
+      "definitions": "Non-detection is expressed as positive semidefiniteness after applying the identity tensored with the normalized Choi map.",
+      "dependencies": "Section 5.3, pp. 14–16, supplies the domain, matrix and partial result. Section 7, p. 21, gives the complete open question.",
+      "hypotheses": "The full parameter union, trace-one positive semidefinite state and global APPT predicate are retained together in the implication.",
+      "nonvacuity": "The statement includes the classical Choi map at (1,0) and the absolute PPT maximally mixed state on two qutrits.",
+      "quantifiers": "The frozen proposition ranges over every admissible map and every absolutely PPT density matrix on two qutrits.",
+      "scope_and_credit": "Arunachalam, Johnston and Russo prove the dark-region result in Theorem 3 and give light-region numerical evidence. The fixed TrureTuring result supplies the proof for the full registered domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f210b759dba814c1d7a16767450fb7ccac4508e1f7d1119a0a477f5a06926063",
+  "repository": "lean4human/L4H-20261209-162332-AD9F-AJRGeneralizedChoiAbsolutelyPPT",
+  "reviewer_operation": "site-review-Sajmcddug2JGtgtvUsH61Sfcszjyc4nHFaXcdMo134w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review checks the full Section 7 question against the frozen README and Lean target. Section 5.3 supplies the real parameter domain, normalization and nine entries of the map, two-qutrit dimensions, second-factor action and positive semidefinite conclusion. Section 1 supplies the absolute PPT condition after every global unitary. The six matching obligations account for the complete registered statement. Theorem 3 and the subsequent numerical evidence explain the paper’s partial coverage, and the fixed TrureTuring declaration covers the whole registered domain.",
+  "source_digest": "d6b14633c08229df541af10c7bf5b6db8c59bab3c9a4cb386032cc55fe26d482",
+  "target_id": "proposition"
+}
